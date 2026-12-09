@@ -9,15 +9,16 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 
 const [, , inPath, outPath] = process.argv;
 if (!inPath || !outPath) {
   console.error('usage: node apply.mjs <in.js> <out.js>');
   process.exit(2);
 }
-if (existsSync(outPath) && outPath !== inPath) {
-  console.error(`stop: ${outPath} already exists`);
+// 出す名が入れる名と同じ時も、もう在る file の時も、上書きせずに止まる（元の束を残す為）
+if (resolve(outPath) === resolve(inPath) || existsSync(outPath)) {
+  console.error(`stop: ${outPath} is the input or already exists`);
   process.exit(1);
 }
 
