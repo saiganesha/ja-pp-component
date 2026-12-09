@@ -1,0 +1,29 @@
+
+  /* 狭い幅（スマホ）だけ: 鑑定の返事の本文を、画面いっぱいに近づける（S-1041 の足し 14）。
+     640px 以上（PC・タブレット）の見え方は替えない。字・リンク・段は替えない。 */
+  @media (max-width: 639.98px) {
+    /* 白い札（左右 24px）の中で、AI の吹き出しの行だけを、左右 12px ずつ札の余白へ広げる
+       （札の余白を 12px に詰めたのと同じ幅。:has を使わないので、古い端末でも効く） */
+    .message-bubble.message-ai {
+      margin-left: -0.75rem;
+      margin-right: -0.75rem;
+    }
+
+    .message-ai-content {
+      max-width: 100%;
+      padding-left: 0.75rem;
+      padding-right: 0.75rem;
+    }
+
+    .message-ai-content .ai-message-content ul,
+    .message-ai-content .ai-message-content ol {
+      padding-left: 1.25rem;
+    }
+
+    .message-ai-content .ai-message-content ul ul,
+    .message-ai-content .ai-message-content ol ol,
+    .message-ai-content .ai-message-content ul ol,
+    .message-ai-content .ai-message-content ol ul {
+      padding-left: 1rem;
+    }
+  }
