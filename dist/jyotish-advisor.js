@@ -221,6 +221,33 @@ Please report this to https://github.com/markedjs/marked.`,t){const l="<p>An err
     border-top: 1px solid #e5e7eb;
     margin: 1.5rem 0;
   }
+
+  /* 狭い幅（スマホ）だけ: 鑑定の返事の本文を、画面いっぱいに近づける（S-1041 の足し 14）。
+     640px 以上（PC・タブレット）の見え方は替えない。字・リンク・段は替えない。 */
+  @media (max-width: 639.98px) {
+    .bg-white.rounded-lg.shadow-md.p-6:has(.message-ai) {
+      padding-left: 0.75rem;
+      padding-right: 0.75rem;
+    }
+
+    .message-ai-content {
+      max-width: 100%;
+      padding-left: 0.75rem;
+      padding-right: 0.75rem;
+    }
+
+    .message-ai-content .ai-message-content ul,
+    .message-ai-content .ai-message-content ol {
+      padding-left: 1.25rem;
+    }
+
+    .message-ai-content .ai-message-content ul ul,
+    .message-ai-content .ai-message-content ol ol,
+    .message-ai-content .ai-message-content ul ol,
+    .message-ai-content .ai-message-content ol ul {
+      padding-left: 1rem;
+    }
+  }
 `,Ug=`
   /* =========================================
      Base Typography & Font System
